@@ -32,6 +32,11 @@ def selection_sort(arr):
         arr[i],arr[min]=arr[min],arr[i] ##Swap
     return arr
 
+
+
+
+
+
 def quick_sort(arr, low=0, high=None):
     if high is None:
         high = len(arr) - 1
@@ -93,16 +98,6 @@ def merge(left, right):
     res.extend(right[j:])                       # if left finishes while right still has elements
 
     return res
-
-
-
-
-
-
-    
-
-
-
 
 
 def MaxHeapify(arr,n,i):
