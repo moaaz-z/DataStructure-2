@@ -1,3 +1,6 @@
+import heapq
+##Time complexity: O(E log V)
+##Space complexity: O(V + E)
 graph = {
     'A': {'B':2 , 'C':6},
     'B': {'A':2, 'C':9, 'D':5},
@@ -10,16 +13,18 @@ def find_shortes_path(graph , start , goal):
     distance ={node: float('inf')for node in graph}
     distance[start]=0
     prev={}
-    unvisited = set(graph)
+    q = [(0 , start)]
 
-    while unvisited:
-        node = min(unvisited , key = distance.get)
-        unvisited.remove(node)
+    while q:
+        d , node = heapq.heappop(q)
+        if d > distance[node]:
+            continue
         for neighbour , weight in graph[node].items() :
             new_distance = distance[node] + weight
             if new_distance < distance[neighbour] :
                 distance[neighbour] = new_distance
                 prev[neighbour]=node
+                heapq.heappush(q , (new_distance , neighbour))
 
     path=[goal]
     while path[-1] != start:
