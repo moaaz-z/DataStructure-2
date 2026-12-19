@@ -7,13 +7,13 @@ graph = {
 
 
 def find_shortes_path(graph , start , goal):
-    distance ={node: float('inf')for node in graph}
+    distance ={node: float('inf')for node in graph} ##init each node with infinity
     distance[start]=0
     prev={}
-    unvisited = set(graph)
+    unvisited = set(graph)##all graph is unvisited
 
     while unvisited:
-        node = min(unvisited , key = distance.get)
+        node = min(unvisited , key = distance.get)##get min diustance with key ref
         unvisited.remove(node)
         for neighbour , weight in graph[node].items() :
             new_distance = distance[node] + weight
